@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="isokur.xsl"?>
+<Tarih_Date Tarih="11.12.2026" Date="12/11/2026" Bulten_No="2026/233">
+	<Currency CrossOrder="0" Kod="USD" CurrencyCode="USD">
+		<Unit>1</Unit>
+		<Isim>ABD DOLARI</Isim>
+		<CurrencyName>US DOLLAR</CurrencyName>
+		<ForexBuying>42.6120</ForexBuying>
+		<ForexSelling>42.6888</ForexSelling>
+		<BanknoteBuying>42.5822</BanknoteBuying>
+		<BanknoteSelling>42.7528</BanknoteSelling>
+		<CrossRateUSD/>
+		<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="9" Kod="EUR" CurrencyCode="EUR">
+		<Unit>1</Unit>
+		<Isim>EURO</Isim>
+		<CurrencyName>EURO</CurrencyName>
+		<ForexBuying>49.8510</ForexBuying>
+		<ForexSelling>49.9408</ForexSelling>
+		<BanknoteBuying>49.8161</BanknoteBuying>
+		<BanknoteSelling>50.0157</BanknoteSelling>
+		<CrossRateUSD/>
+		<CrossRateOther>1.1699</CrossRateOther>
+	</Currency>
+	<Currency CrossOrder="10" Kod="GBP" CurrencyCode="GBP">
+		<Unit>1</Unit>
+		<Isim>İNGİLİZ STERLİNİ</Isim>
+		<CurrencyName>POUND STERLING</CurrencyName>
+		<ForexBuying>56.9842</ForexBuying>
+		<ForexSelling>57.2813</ForexSelling>
+		<BanknoteBuying>56.9443</BanknoteBuying>
+		<BanknoteSelling>57.3672</BanknoteSelling>
+		<CrossRateUSD/>
+		<CrossRateOther>1.3373</CrossRateOther>
+	</Currency>
+	<Currency CrossOrder="11" Kod="JPY" CurrencyCode="JPY">
+		<Unit>100</Unit>
+		<Isim>JAPON YENİ</Isim>
+		<CurrencyName>JAPENESE YEN</CurrencyName>
+		<ForexBuying>27.4011</ForexBuying>
+		<ForexSelling>27.5826</ForexSelling>
+		<BanknoteBuying>27.3051</BanknoteBuying>
+		<BanknoteSelling>27.6862</BanknoteSelling>
+		<CrossRateUSD>155.51</CrossRateUSD>
+		<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="18" Kod="XDR" CurrencyCode="XDR">
+		<Unit>1</Unit>
+		<Isim>ÖZEL ÇEKME HAKKI (SDR)                            </Isim>
+		<CurrencyName>SPECIAL DRAWING RIGHT (SDR)                       </CurrencyName>
+		<ForexBuying>58.1093</ForexBuying>
+		<ForexSelling/>
+		<BanknoteBuying/>
+		<BanknoteSelling/>
+		<CrossRateUSD>0.73330</CrossRateUSD>
+		<CrossRateOther/>
+	</Currency>
+</Tarih_Date>
