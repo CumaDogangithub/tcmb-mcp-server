@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 import httpx
 
@@ -10,6 +10,7 @@ from .models import Bulletin
 from .parser import parse_bulletin
 
 DEFAULT_BASE_URL = "https://www.tcmb.gov.tr/kurlar"
+MAX_LOOKBACK_DAYS = 10
 
 
 class BulletinNotFound(LookupError):
@@ -51,6 +52,22 @@ class TCMBClient:
         if response.status_code != 200:
             raise TCMBError(f"TCMB beklenmeyen yanıt verdi: HTTP {response.status_code}")
         return parse_bulletin(response.content)
+
+    def bulletin_on_or_before(self, day: date, max_lookback: int = MAX_LOOKBACK_DAYS) -> Bulletin:
+        """``day`` gününe ait bülteni, yoksa ondan önceki en yakın bülteni döndürür.
+
+        Hafta sonu ve resmi tatillerde TCMB bülten yayımlamaz; bu durumda
+        bir önceki iş gününün kurları geçerlidir.
+        """
+        current = day
+        for _ in range(max_lookback + 1):
+            if current.weekday() < 5:
+                try:
+                    return self.fetch_bulletin(current)
+                except BulletinNotFound:
+                    pass
+            current -= timedelta(days=1)
+        raise BulletinNotFound(f"{day} ve önceki {max_lookback} gün için bülten bulunamadı")
 
     def close(self) -> None:
         self._http.close()
