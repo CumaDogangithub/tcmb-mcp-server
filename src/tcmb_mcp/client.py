@@ -6,11 +6,14 @@ from datetime import date, timedelta
 
 import httpx
 
+from .cache import TTLCache
 from .models import Bulletin
 from .parser import parse_bulletin
 
 DEFAULT_BASE_URL = "https://www.tcmb.gov.tr/kurlar"
 MAX_LOOKBACK_DAYS = 10
+TODAY_TTL = 15 * 60  # bugünkü bülten gün içinde bir kez yayımlanır, kısa tutulur
+ARCHIVE_TTL = 24 * 60 * 60  # geçmiş bültenler değişmez
 
 
 class BulletinNotFound(LookupError):
@@ -37,12 +40,21 @@ class TCMBClient:
         http: httpx.Client | None = None,
         base_url: str = DEFAULT_BASE_URL,
         timeout: float = 10.0,
+        cache: TTLCache[Bulletin] | None = None,
     ):
         self.base_url = base_url.rstrip("/")
         self._http = http or httpx.Client(timeout=timeout, headers={"User-Agent": "tcmb-mcp-server"})
+        self._cache: TTLCache[Bulletin] = cache or TTLCache(ARCHIVE_TTL)
+        self.request_count = 0
 
     def fetch_bulletin(self, day: date | None = None) -> Bulletin:
+        key = day.isoformat() if day else "today"
+        cached = self._cache.get(key)
+        if cached is not None:
+            return cached
+
         url = bulletin_url(day, self.base_url)
+        self.request_count += 1
         try:
             response = self._http.get(url)
         except httpx.HTTPError as exc:
@@ -51,7 +63,10 @@ class TCMBClient:
             raise BulletinNotFound(f"{day or 'bugün'} için bülten yok")
         if response.status_code != 200:
             raise TCMBError(f"TCMB beklenmeyen yanıt verdi: HTTP {response.status_code}")
-        return parse_bulletin(response.content)
+
+        bulletin = parse_bulletin(response.content)
+        self._cache.set(key, bulletin, ttl_seconds=TODAY_TTL if day is None else ARCHIVE_TTL)
+        return bulletin
 
     def bulletin_on_or_before(self, day: date, max_lookback: int = MAX_LOOKBACK_DAYS) -> Bulletin:
         """``day`` gününe ait bülteni, yoksa ondan önceki en yakın bülteni döndürür.
