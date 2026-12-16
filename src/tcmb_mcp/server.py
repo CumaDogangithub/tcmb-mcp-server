@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from mcp.server.mcpserver import MCPServer
 
-from .tools import rates
+from .tools import calendar, rates, tax
 
 INSTRUCTIONS = (
-    "TCMB döviz kurlarını getirir ve para birimleri arasında çevrim yapar. "
+    "Türkiye'ye özgü finansal yardımcı araçlar: TCMB döviz kurları ve çevrim, "
+    "resmi tatiller ve iş günü hesapları, KDV / tevkifat / stopaj hesapları. "
     "Tutarları metin olarak gönderin (ör. \"1250.50\"); sonuçlar kuruşa yuvarlanır."
 )
 
@@ -15,6 +16,8 @@ INSTRUCTIONS = (
 def create_server() -> MCPServer:
     mcp = MCPServer("tcmb", instructions=INSTRUCTIONS)
     rates.register(mcp)
+    calendar.register(mcp)
+    tax.register(mcp)
     return mcp
 
 
